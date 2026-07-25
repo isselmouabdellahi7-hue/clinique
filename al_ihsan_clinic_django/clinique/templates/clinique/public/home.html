@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Al-Ihsan Clinic — Accueil{% endblock %}
+{% block content %}
+
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="badge bg-white text-primary fw-semibold mb-3 px-3 py-2 rounded-pill">Votre santé, notre priorité</span>
+        <h1 class="mb-3">Des soins de qualité, à portée de clic</h1>
+        <p class="lead mb-4">Prenez rendez-vous avec nos médecins, consultez votre dossier médical et suivez vos rendez-vous en toute simplicité, où que vous soyez.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{% url 'patient_register' %}" class="btn btn-light btn-lg fw-semibold text-primary px-4">Prendre rendez-vous</a>
+          <a href="{% url 'doctors_public' %}" class="btn btn-outline-light btn-lg px-4">Nos médecins</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-photo"><i class="bi bi-heart-pulse"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="row g-4" style="margin-top:-55px;">
+    <div class="col-6 col-md-3">
+      <div class="stat-pill text-center">
+        <div class="fs-3 fw-bold text-primary">{{ medecins|length|default:"12" }}+</div>
+        <div class="small text-secondary">Médecins</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-pill text-center">
+        <div class="fs-3 fw-bold text-primary">24/7</div>
+        <div class="small text-secondary">Support patient</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-pill text-center">
+        <div class="fs-3 fw-bold text-primary">98%</div>
+        <div class="small text-secondary">Patients satisfaits</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-pill text-center">
+        <div class="fs-3 fw-bold text-primary">10+</div>
+        <div class="small text-secondary">Spécialités</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="container py-5 mt-4">
+  <div class="text-center mb-5">
+    <span class="text-primary fw-semibold small text-uppercase">Nos services</span>
+    <h2 class="fw-bold">Une prise en charge simple et rapide</h2>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="service-card p-4 text-center">
+        <div class="icon-tile mx-auto mb-3"><i class="bi bi-calendar-check"></i></div>
+        <h5 class="fw-bold">Prise de rendez-vous en ligne</h5>
+        <p class="text-secondary small mb-0">Choisissez votre médecin, votre spécialité et votre créneau en quelques clics.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4 text-center">
+        <div class="icon-tile mx-auto mb-3"><i class="bi bi-file-earmark-medical"></i></div>
+        <h5 class="fw-bold">Dossier médical centralisé</h5>
+        <p class="text-secondary small mb-0">Retrouvez vos consultations, ordonnances et antécédents en un seul endroit.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4 text-center">
+        <div class="icon-tile mx-auto mb-3"><i class="bi bi-people"></i></div>
+        <h5 class="fw-bold">Médecins expérimentés</h5>
+        <p class="text-secondary small mb-0">Une équipe pluridisciplinaire à votre écoute, dans plusieurs spécialités.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if medecins %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <span class="text-primary fw-semibold small text-uppercase">Notre équipe</span>
+      <h2 class="fw-bold mb-0">Médecins disponibles</h2>
+    </div>
+    <a href="{% url 'doctors_public' %}" class="btn btn-outline-primary">Voir tous les médecins</a>
+  </div>
+  <div class="row g-4">
+    {% for m in medecins %}
+    <div class="col-md-3 col-6">
+      <div class="doctor-card p-4 text-center">
+        <div class="avatar-circle mb-3">{{ m.prenom|first }}{{ m.nom|first }}</div>
+        <h6 class="fw-bold mb-1">{{ m.nom_complet }}</h6>
+        <div class="text-primary small fw-semibold">{{ m.specialite }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="bg-brand-light py-5 mt-4">
+  <div class="container text-center py-4">
+    <h2 class="fw-bold mb-3">Prêt à prendre rendez-vous ?</h2>
+    <p class="text-secondary mb-4">Créez votre compte patient en moins d'une minute et réservez votre créneau dès aujourd'hui.</p>
+    <a href="{% url 'patient_register' %}" class="btn btn-primary btn-lg px-5">Créer mon compte</a>
+  </div>
+</section>
+
+{% endblock %}

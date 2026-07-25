@@ -1,0 +1,70 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Rendez-vous — Al-Ihsan Clinic{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Gestion</span>
+    <h2 class="fw-bold mb-0">Rendez-vous</h2>
+  </div>
+  {% if user.is_admin or user.is_reception %}
+  <a href="{% url 'rendezvous_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Planifier un rendez-vous</a>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <form method="get" class="mb-3 d-flex gap-2 flex-wrap">
+    <select name="statut" class="form-select" style="max-width:220px;" onchange="this.form.submit()">
+      <option value="">Tous les statuts</option>
+      {% for value, label in statuts %}
+        <option value="{{ value }}" {% if request.GET.statut == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr class="text-secondary small text-uppercase">
+          <th>Patient</th><th>Médecin</th><th>Date</th><th>Heure</th><th>Motif</th><th>Statut</th><th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rdv in rendez_vous_liste %}
+        <tr>
+          <td class="fw-semibold">{{ rdv.patient.nom_complet }}</td>
+          <td>{{ rdv.medecin.nom_complet }}</td>
+          <td>{{ rdv.date_rdv|date:"d/m/Y" }}</td>
+          <td>{{ rdv.heure_rdv|time:"H:i" }}</td>
+          <td class="text-secondary">{{ rdv.motif|default:"—"|truncatewords:6 }}</td>
+          <td><span class="badge-statut {{ rdv.statut }} px-3 py-2 rounded-pill">{{ rdv.get_statut_display }}</span></td>
+          <td class="text-end">
+            <a href="{% url 'rendezvous_update' rdv.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            {% if user.is_admin or user.is_reception %}
+            <a href="{% url 'rendezvous_delete' rdv.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-secondary py-4">Aucun rendez-vous.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+  <nav class="mt-3">
+    <ul class="pagination pagination-sm justify-content-center mb-0">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Précédent</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Suivant</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+
+{% endblock %}

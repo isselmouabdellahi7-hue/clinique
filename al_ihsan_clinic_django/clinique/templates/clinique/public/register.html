@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Créer un compte — Al-Ihsan Clinic{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="auth-card">
+    <div class="text-center">
+      <div class="auth-icon-badge"><i class="bi bi-person-plus-fill"></i></div>
+      <h3 class="fw-bold">Créer votre compte patient</h3>
+      <p class="text-secondary mb-4">Remplissez vos informations pour commencer</p>
+    </div>
+    <form method="post" class="panel">
+      {% csrf_token %}
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">{{ form.prenom.label }}</label>
+          {{ form.prenom }}
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">{{ form.nom.label }}</label>
+          {{ form.nom }}
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">{{ form.email.label }}</label>
+        {{ form.email }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">{{ form.telephone.label }}</label>
+        {{ form.telephone }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">{{ form.username.label }}</label>
+        {{ form.username }}
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">{{ form.password.label }}</label>
+          {{ form.password }}
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">{{ form.confirm_password.label }}</label>
+          {{ form.confirm_password }}
+        </div>
+      </div>
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger py-2 small">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Créer mon compte</button>
+      <p class="text-center small text-secondary mt-3 mb-0">
+        Déjà inscrit ? <a href="{% url 'login' %}" class="fw-semibold">Se connecter</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}

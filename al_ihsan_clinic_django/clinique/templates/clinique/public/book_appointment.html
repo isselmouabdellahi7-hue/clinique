@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Prendre rendez-vous — Al-Ihsan Clinic{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <div class="text-center mb-5">
+    <span class="text-primary fw-semibold small text-uppercase">Nouveau rendez-vous</span>
+    <h2 class="fw-bold">Réserver un rendez-vous</h2>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <form method="post" class="panel">
+        {% csrf_token %}
+        <h6 class="fw-bold mb-3"><i class="bi bi-heart-pulse text-primary me-1"></i> Spécialité et médecin</h6>
+        <div class="mb-3">
+          <label class="form-label">{{ form.specialite.label }}</label>
+          {{ form.specialite }}
+        </div>
+        <div class="mb-4">
+          <label class="form-label">{{ form.medecin.label }}</label>
+          {{ form.medecin }}
+        </div>
+
+        <h6 class="fw-bold mb-3"><i class="bi bi-calendar-check text-primary me-1"></i> Date et heure</h6>
+        <div class="row mb-4">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <label class="form-label">{{ form.date_rdv.label }}</label>
+            {{ form.date_rdv }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">{{ form.heure_rdv.label }}</label>
+            {{ form.heure_rdv }}
+          </div>
+        </div>
+
+        <h6 class="fw-bold mb-3"><i class="bi bi-clipboard2-pulse text-primary me-1"></i> Motif de consultation</h6>
+        <div class="mb-4">
+          {{ form.motif }}
+        </div>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2 small">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+          <i class="bi bi-calendar-check me-1"></i> Confirmer le rendez-vous
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
