@@ -1,0 +1,47 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{% if object %}Modifier{% else %}Planifier{% endif %} un rendez-vous — Al-Ihsan Clinic{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Rendez-vous</span>
+    <h2 class="fw-bold mb-0">{% if object %}Modifier le rendez-vous{% else %}Planifier un rendez-vous{% endif %}</h2>
+  </div>
+  <a href="{% url 'rendezvous_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Retour</a>
+</div>
+
+<div class="panel" style="max-width:760px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.patient.label }}</label>
+        {{ form.patient }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.medecin.label }}</label>
+        {{ form.medecin }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.date_rdv.label }}</label>
+        {{ form.date_rdv }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.heure_rdv.label }}</label>
+        {{ form.heure_rdv }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.statut.label }}</label>
+        {{ form.statut }}
+      </div>
+      <div class="col-12 mb-3">
+        <label class="form-label fw-semibold">{{ form.motif.label }}</label>
+        {{ form.motif }}
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i> Enregistrer</button>
+    <a href="{% url 'rendezvous_list' %}" class="btn btn-light px-4">Annuler</a>
+  </form>
+</div>
+
+{% endblock %}

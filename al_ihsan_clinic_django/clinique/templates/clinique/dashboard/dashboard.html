@@ -1,0 +1,154 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Tableau de bord — Al-Ihsan Clinic{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Vue d'ensemble</span>
+    <h2 class="fw-bold mb-0">Tableau de bord</h2>
+  </div>
+  <div class="text-secondary small">Bonjour, {{ user.get_full_name|default:user.username }} ({{ user.get_role_display }})</div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="kpi-card kpi-1 d-flex justify-content-between align-items-start">
+      <div>
+        <div class="kpi-value">{{ nb_patients }}</div>
+        <div class="kpi-label">Patients enregistrés</div>
+      </div>
+      <div class="kpi-icon"><i class="bi bi-people"></i></div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="kpi-card kpi-2 d-flex justify-content-between align-items-start">
+      <div>
+        <div class="kpi-value">{{ nb_medecins }}</div>
+        <div class="kpi-label">Médecins actifs</div>
+      </div>
+      <div class="kpi-icon"><i class="bi bi-person-badge"></i></div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="kpi-card kpi-3 d-flex justify-content-between align-items-start">
+      <div>
+        <div class="kpi-value">{{ nb_rdv_aujourdhui }}</div>
+        <div class="kpi-label">Rendez-vous aujourd'hui</div>
+      </div>
+      <div class="kpi-icon"><i class="bi bi-calendar-check"></i></div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="kpi-card kpi-4 d-flex justify-content-between align-items-start">
+      <div>
+        <div class="kpi-value">{{ nb_ordonnances_mois }}</div>
+        <div class="kpi-label">Ordonnances ce mois-ci</div>
+      </div>
+      <div class="kpi-icon"><i class="bi bi-file-earmark-medical"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="panel h-100">
+      <h6 class="fw-bold mb-3">Rendez-vous des 7 derniers jours</h6>
+      <canvas id="chartRdv" height="110"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="panel h-100">
+      <h6 class="fw-bold mb-3">Répartition par statut</h6>
+      <canvas id="chartStatut" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="panel">
+      <h6 class="fw-bold mb-3">Prochains rendez-vous</h6>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr class="text-secondary small text-uppercase">
+              <th>Patient</th><th>Médecin</th><th>Date</th><th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rdv in prochains_rdv %}
+            <tr>
+              <td>{{ rdv.patient.nom_complet }}</td>
+              <td>{{ rdv.medecin.nom_complet }}</td>
+              <td>{{ rdv.date_rdv|date:"d/m/Y" }} — {{ rdv.heure_rdv|time:"H:i" }}</td>
+              <td><span class="badge-statut {{ rdv.statut }} px-3 py-2 rounded-pill">{{ rdv.get_statut_display }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center text-secondary py-3">Aucun rendez-vous à venir.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="panel">
+      <h6 class="fw-bold mb-3">Médecins les plus sollicités</h6>
+      {% for m in top_medecins %}
+      <div class="d-flex justify-content-between align-items-center py-2 {% if not forloop.last %}border-bottom{% endif %}">
+        <div class="d-flex align-items-center gap-2">
+          <div class="avatar-circle" style="width:36px;height:36px;font-size:13px;">{{ m.prenom|first }}{{ m.nom|first }}</div>
+          <div>
+            <div class="small fw-semibold">{{ m.nom_complet }}</div>
+            <div class="text-secondary" style="font-size:11px;">{{ m.specialite }}</div>
+          </div>
+        </div>
+        <span class="badge bg-primary rounded-pill">{{ m.nb_rdv }}</span>
+      </div>
+      {% empty %}
+      <p class="text-secondary small mb-0">Aucune donnée disponible.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  const ctxRdv = document.getElementById('chartRdv');
+  new Chart(ctxRdv, {
+    type: 'line',
+    data: {
+      labels: {{ chart_jours|safe }},
+      datasets: [{
+        label: 'Rendez-vous',
+        data: {{ chart_totaux|safe }},
+        borderColor: '#2f5fdb',
+        backgroundColor: 'rgba(47,95,219,0.12)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: 4,
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+  });
+
+  const ctxStatut = document.getElementById('chartStatut');
+  new Chart(ctxStatut, {
+    type: 'doughnut',
+    data: {
+      labels: {{ chart_statut_labels|safe }},
+      datasets: [{
+        data: {{ chart_statut_totaux|safe }},
+        backgroundColor: ['#2f5fdb', '#1e9e5a', '#e0453f', '#7a8091'],
+      }]
+    },
+    options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } } }
+  });
+</script>
+{% endblock %}
