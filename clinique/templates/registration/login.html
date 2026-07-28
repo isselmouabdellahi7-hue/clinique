@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Connexion — Clinique{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="auth-card">
+    <div class="text-center">
+      <div class="auth-icon-badge"><i class="bi bi-box-arrow-in-right"></i></div>
+      <h3 class="fw-bold">Bon retour !</h3>
+      <p class="text-secondary mb-4">Connectez-vous à votre espace</p>
+    </div>
+    <form method="post" class="panel">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Nom d'utilisateur</label>
+        {{ form.username }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Mot de passe</label>
+        {{ form.password }}
+      </div>
+      {% if form.errors %}
+        <div class="alert alert-danger py-2 small">Nom d'utilisateur ou mot de passe incorrect.</div>
+      {% endif %}
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Se connecter</button>
+      <p class="text-center small text-secondary mt-3 mb-0">
+        Pas encore de compte ? <a href="{% url 'patient_register' %}" class="fw-semibold">S'inscrire</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}

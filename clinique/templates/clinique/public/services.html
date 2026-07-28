@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Nos services — Clinique{% endblock %}
+{% block content %}
+
+<section class="hero-section py-5">
+  <div class="container text-center py-4">
+    <h1 class="mb-3">Nos services</h1>
+    <p class="lead mb-0">Une offre de soins complète, pour toute la famille.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-heart-pulse"></i></div>
+        <h5 class="fw-bold">Médecine générale</h5>
+        <p class="text-secondary small mb-0">Consultations, bilans de santé et suivi médical global pour toute la famille.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-suit-heart"></i></div>
+        <h5 class="fw-bold">Cardiologie</h5>
+        <p class="text-secondary small mb-0">Diagnostic et suivi des maladies cardiovasculaires par des spécialistes.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-emoji-smile"></i></div>
+        <h5 class="fw-bold">Pédiatrie</h5>
+        <p class="text-secondary small mb-0">Suivi médical des enfants et nourrissons, de la naissance à l'adolescence.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-bandaid"></i></div>
+        <h5 class="fw-bold">Dermatologie</h5>
+        <p class="text-secondary small mb-0">Prise en charge des affections de la peau, allergies et soins esthétiques.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-gender-female"></i></div>
+        <h5 class="fw-bold">Gynécologie</h5>
+        <p class="text-secondary small mb-0">Suivi de grossesse, santé de la femme et planification familiale.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-person-arms-up"></i></div>
+        <h5 class="fw-bold">Orthopédie</h5>
+        <p class="text-secondary small mb-0">Traitement des troubles osseux, articulaires et musculaires.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-clipboard2-pulse"></i></div>
+        <h5 class="fw-bold">Analyses & bilans</h5>
+        <p class="text-secondary small mb-0">Bilans de santé complets et examens de laboratoire.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-file-earmark-medical"></i></div>
+        <h5 class="fw-bold">Ordonnances en ligne</h5>
+        <p class="text-secondary small mb-0">Retrouvez vos prescriptions et traitements dans votre espace patient.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="service-card p-4">
+        <div class="icon-tile mb-3"><i class="bi bi-telephone"></i></div>
+        <h5 class="fw-bold">Urgences</h5>
+        <p class="text-secondary small mb-0">Une équipe disponible pour les urgences, 7 jours sur 7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-brand-light py-5">
+  <div class="container text-center py-4">
+    <h2 class="fw-bold mb-3">Besoin d'une consultation ?</h2>
+    <p class="text-secondary mb-4">Réservez votre créneau en ligne avec le médecin de votre choix.</p>
+    <a href="{% url 'patient_register' %}" class="btn btn-primary btn-lg px-5">Prendre rendez-vous</a>
+  </div>
+</section>
+
+{% endblock %}

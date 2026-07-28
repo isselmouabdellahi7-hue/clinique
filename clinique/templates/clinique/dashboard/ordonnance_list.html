@@ -1,0 +1,66 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Ordonnances — Clinique{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Gestion</span>
+    <h2 class="fw-bold mb-0">Ordonnances</h2>
+  </div>
+  {% if user.is_admin or user.is_medecin %}
+  <a href="{% url 'ordonnance_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Nouvelle ordonnance</a>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <form method="get" class="mb-3">
+    <div class="input-group" style="max-width:360px;">
+      <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+      <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Rechercher un patient...">
+    </div>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr class="text-secondary small text-uppercase">
+          <th>Patient</th><th>Médecin</th><th>Date</th><th>Médicaments</th><th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in ordonnances %}
+        <tr>
+          <td class="fw-semibold">{{ o.patient.nom_complet }}</td>
+          <td>{{ o.medecin.nom_complet }}</td>
+          <td>{{ o.date_prescription|date:"d/m/Y" }}</td>
+          <td class="text-secondary">{{ o.medicaments|truncatewords:8 }}</td>
+          <td class="text-end">
+            {% if user.is_admin or user.is_medecin %}
+            <a href="{% url 'ordonnance_update' o.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            <a href="{% url 'ordonnance_delete' o.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-secondary py-4">Aucune ordonnance enregistrée.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+  <nav class="mt-3">
+    <ul class="pagination pagination-sm justify-content-center mb-0">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q }}">Précédent</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q }}">Suivant</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+
+{% endblock %}

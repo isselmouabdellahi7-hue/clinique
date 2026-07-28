@@ -1,0 +1,85 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ patient.nom_complet }} — Clinique{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Dossier patient</span>
+    <h2 class="fw-bold mb-0">{{ patient.nom_complet }}</h2>
+  </div>
+  <a href="{% url 'patient_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Retour</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="panel mb-3">
+      <h6 class="fw-bold mb-3">Informations</h6>
+      <ul class="list-unstyled small mb-0">
+        <li class="mb-2"><span class="text-secondary">Téléphone :</span> {{ patient.telephone|default:"—" }}</li>
+        <li class="mb-2"><span class="text-secondary">Email :</span> {{ patient.email|default:"—" }}</li>
+        <li class="mb-2"><span class="text-secondary">Date de naissance :</span> {{ patient.date_naissance|date:"d/m/Y"|default:"—" }}</li>
+        <li class="mb-2"><span class="text-secondary">Sexe :</span> {{ patient.get_sexe_display|default:"—" }}</li>
+        <li class="mb-2"><span class="text-secondary">Adresse :</span> {{ patient.adresse|default:"—" }}</li>
+        <li class="mb-0"><span class="text-secondary">Inscrit le :</span> {{ patient.date_inscription|date:"d/m/Y" }}</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h6 class="fw-bold mb-3">Dossier médical</h6>
+      <p class="small mb-2"><span class="text-secondary">Antécédents :</span><br>{{ dossier.antecedents|default:"—" }}</p>
+      <p class="small mb-0"><span class="text-secondary">Allergies :</span><br>{{ dossier.allergies|default:"—" }}</p>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="panel mb-3">
+      <h6 class="fw-bold mb-3">Rendez-vous</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr class="text-secondary small text-uppercase"><th>Médecin</th><th>Date</th><th>Statut</th></tr></thead>
+          <tbody>
+            {% for rdv in rendez_vous %}
+            <tr><td>{{ rdv.medecin.nom_complet }}</td><td>{{ rdv.date_rdv|date:"d/m/Y" }} {{ rdv.heure_rdv|time:"H:i" }}</td>
+              <td><span class="badge-statut {{ rdv.statut }} px-2 py-1 rounded-pill">{{ rdv.get_statut_display }}</span></td></tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-center text-secondary py-3">Aucun rendez-vous.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel mb-3">
+      <h6 class="fw-bold mb-3">Consultations</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr class="text-secondary small text-uppercase"><th>Date</th><th>Médecin</th><th>Diagnostic</th></tr></thead>
+          <tbody>
+            {% for c in consultations %}
+            <tr><td>{{ c.date_consultation|date:"d/m/Y" }}</td><td>{{ c.medecin.nom_complet }}</td><td>{{ c.diagnostic|default:"—"|truncatewords:10 }}</td></tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-center text-secondary py-3">Aucune consultation.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h6 class="fw-bold mb-3">Ordonnances</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr class="text-secondary small text-uppercase"><th>Date</th><th>Médecin</th><th>Médicaments</th></tr></thead>
+          <tbody>
+            {% for o in ordonnances %}
+            <tr><td>{{ o.date_prescription|date:"d/m/Y" }}</td><td>{{ o.medecin.nom_complet }}</td><td>{{ o.medicaments|truncatewords:8 }}</td></tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-center text-secondary py-3">Aucune ordonnance.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

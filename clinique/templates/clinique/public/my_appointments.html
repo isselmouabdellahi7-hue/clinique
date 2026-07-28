@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mes rendez-vous — Clinique{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+      <span class="text-primary fw-semibold small text-uppercase">Espace patient</span>
+      <h2 class="fw-bold mb-0">Mes rendez-vous</h2>
+    </div>
+    <a href="{% url 'patient_book_appointment' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Nouveau rendez-vous</a>
+  </div>
+
+  <div class="panel">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr class="text-secondary small text-uppercase">
+            <th>Médecin</th><th>Spécialité</th><th>Date</th><th>Heure</th><th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rdv in rendez_vous %}
+          <tr>
+            <td class="fw-semibold">{{ rdv.medecin.nom_complet }}</td>
+            <td class="text-secondary">{{ rdv.medecin.specialite }}</td>
+            <td>{{ rdv.date_rdv|date:"d/m/Y" }}</td>
+            <td>{{ rdv.heure_rdv|time:"H:i" }}</td>
+            <td><span class="badge-statut {{ rdv.statut }} px-3 py-2 rounded-pill">{{ rdv.get_statut_display }}</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-center text-secondary py-4">Vous n'avez aucun rendez-vous pour le moment.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

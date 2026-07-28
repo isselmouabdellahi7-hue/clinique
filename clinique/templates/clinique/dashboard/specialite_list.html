@@ -1,0 +1,43 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Spécialités — Clinique{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Gestion</span>
+    <h2 class="fw-bold mb-0">Spécialités médicales</h2>
+  </div>
+  {% if user.is_admin %}
+  <a href="{% url 'specialite_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Ajouter une spécialité</a>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr class="text-secondary small text-uppercase">
+          <th>Nom</th><th>Médecins rattachés</th><th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in specialites %}
+        <tr>
+          <td class="fw-semibold">{{ s.nom }}</td>
+          <td><span class="badge bg-primary rounded-pill">{{ s.nb_medecins }}</span></td>
+          <td class="text-end">
+            {% if user.is_admin %}
+            <a href="{% url 'specialite_update' s.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            <a href="{% url 'specialite_delete' s.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-center text-secondary py-4">Aucune spécialité enregistrée.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

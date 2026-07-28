@@ -1,0 +1,25 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{% if object %}Modifier{% else %}Ajouter{% endif %} une spécialité — Clinique{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Spécialités</span>
+    <h2 class="fw-bold mb-0">{% if object %}Modifier la spécialité{% else %}Ajouter une spécialité{% endif %}</h2>
+  </div>
+  <a href="{% url 'specialite_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Retour</a>
+</div>
+
+<div class="panel" style="max-width:520px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold">{{ form.nom.label }}</label>
+      {{ form.nom }}
+    </div>
+    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i> Enregistrer</button>
+    <a href="{% url 'specialite_list' %}" class="btn btn-light px-4">Annuler</a>
+  </form>
+</div>
+
+{% endblock %}

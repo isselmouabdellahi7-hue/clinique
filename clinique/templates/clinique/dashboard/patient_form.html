@@ -1,0 +1,51 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{% if object %}Modifier{% else %}Ajouter{% endif %} un patient — Clinique{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Patients</span>
+    <h2 class="fw-bold mb-0">{% if object %}Modifier le patient{% else %}Ajouter un patient{% endif %}</h2>
+  </div>
+  <a href="{% url 'patient_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Retour</a>
+</div>
+
+<div class="panel" style="max-width:760px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.prenom.label }}</label>
+        {{ form.prenom }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.nom.label }}</label>
+        {{ form.nom }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.date_naissance.label }}</label>
+        {{ form.date_naissance }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.sexe.label }}</label>
+        {{ form.sexe }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.telephone.label }}</label>
+        {{ form.telephone }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">{{ form.email.label }}</label>
+        {{ form.email }}
+      </div>
+      <div class="col-12 mb-3">
+        <label class="form-label fw-semibold">{{ form.adresse.label }}</label>
+        {{ form.adresse }}
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i> Enregistrer</button>
+    <a href="{% url 'patient_list' %}" class="btn btn-light px-4">Annuler</a>
+  </form>
+</div>
+
+{% endblock %}

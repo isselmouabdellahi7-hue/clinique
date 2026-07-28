@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Mon profil — Clinique{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <div class="text-center mb-4">
+    <span class="text-primary fw-semibold small text-uppercase">Espace patient</span>
+    <h2 class="fw-bold">Mon profil</h2>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <form method="post" class="panel">
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">{{ form.prenom.label }}</label>
+            {{ form.prenom }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">{{ form.nom.label }}</label>
+            {{ form.nom }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">{{ form.date_naissance.label }}</label>
+            {{ form.date_naissance }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">{{ form.sexe.label }}</label>
+            {{ form.sexe }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">{{ form.telephone.label }}</label>
+            {{ form.telephone }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">{{ form.email.label }}</label>
+            {{ form.email }}
+          </div>
+          <div class="col-12 mb-3">
+            <label class="form-label fw-semibold">{{ form.adresse.label }}</label>
+            {{ form.adresse }}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Enregistrer les modifications</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Espace médecin — Clinique{% endblock %}
+{% block content %}
+
+<div class="topbar">
+  <div>
+    <span class="text-primary fw-semibold small text-uppercase">Espace personnel</span>
+    <h2 class="fw-bold mb-0">Bonjour, {{ medecin.nom_complet|default:user.username }}</h2>
+  </div>
+</div>
+
+{% if not medecin %}
+  <div class="alert alert-warning">Votre compte n'est pas encore lié à une fiche médecin. Contactez l'administrateur.</div>
+{% else %}
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="kpi-card kpi-1">
+      <div class="kpi-value">{{ rdv_aujourdhui|length }}</div>
+      <div class="kpi-label">Rendez-vous aujourd'hui</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="kpi-card kpi-2">
+      <div class="kpi-value">{{ mes_patients|length }}</div>
+      <div class="kpi-label">Patients suivis</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="kpi-card kpi-4">
+      <div class="kpi-value">{{ nb_ordonnances }}</div>
+      <div class="kpi-label">Ordonnances délivrées</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="panel mb-3">
+      <h6 class="fw-bold mb-3">Rendez-vous d'aujourd'hui</h6>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr class="text-secondary small text-uppercase"><th>Patient</th><th>Heure</th><th>Motif</th><th>Statut</th><th class="text-end">Actions</th></tr></thead>
+          <tbody>
+            {% for rdv in rdv_aujourdhui %}
+            <tr>
+              <td class="fw-semibold">{{ rdv.patient.nom_complet }}</td>
+              <td>{{ rdv.heure_rdv|time:"H:i" }}</td>
+              <td class="text-secondary">{{ rdv.motif|default:"—"|truncatewords:6 }}</td>
+              <td><span class="badge-statut {{ rdv.statut }} px-2 py-1 rounded-pill">{{ rdv.get_statut_display }}</span></td>
+              <td class="text-end">
+                {% if rdv.statut == "planifie" %}
+                <form method="post" action="{% url 'rendezvous_statut' rdv.pk 'confirmer' %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-success" title="Confirmer"><i class="bi bi-check-lg"></i></button>
+                </form>
+                <form method="post" action="{% url 'rendezvous_statut' rdv.pk 'annuler' %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Annuler"><i class="bi bi-x-lg"></i></button>
+                </form>
+                {% else %}
+                <span class="text-secondary small">—</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-secondary py-3">Aucun rendez-vous aujourd'hui.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel mb-3">
+      <h6 class="fw-bold mb-3">Prochains rendez-vous</h6>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr class="text-secondary small text-uppercase"><th>Patient</th><th>Date</th><th>Statut</th><th class="text-end">Actions</th></tr></thead>
+          <tbody>
+            {% for rdv in prochains_rdv %}
+            <tr>
+              <td>{{ rdv.patient.nom_complet }}</td>
+              <td>{{ rdv.date_rdv|date:"d/m/Y" }} — {{ rdv.heure_rdv|time:"H:i" }}</td>
+              <td><span class="badge-statut {{ rdv.statut }} px-2 py-1 rounded-pill">{{ rdv.get_statut_display }}</span></td>
+              <td class="text-end">
+                {% if rdv.statut == "planifie" %}
+                <form method="post" action="{% url 'rendezvous_statut' rdv.pk 'confirmer' %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-success" title="Confirmer"><i class="bi bi-check-lg"></i></button>
+                </form>
+                <form method="post" action="{% url 'rendezvous_statut' rdv.pk 'annuler' %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Annuler"><i class="bi bi-x-lg"></i></button>
+                </form>
+                {% else %}
+                <span class="text-secondary small">—</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center text-secondary py-3">Aucun rendez-vous à venir.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h6 class="fw-bold mb-3">Historique des rendez-vous passés</h6>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr class="text-secondary small text-uppercase"><th>Patient</th><th>Date</th><th>Statut</th></tr></thead>
+          <tbody>
+            {% for rdv in historique_rdv %}
+            <tr>
+              <td>{{ rdv.patient.nom_complet }}</td>
+              <td>{{ rdv.date_rdv|date:"d/m/Y" }} — {{ rdv.heure_rdv|time:"H:i" }}</td>
+              <td><span class="badge-statut {{ rdv.statut }} px-2 py-1 rounded-pill">{{ rdv.get_statut_display }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-center text-secondary py-3">Aucun historique pour le moment.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="panel">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0">Mes patients</h6>
+        <a href="{% url 'ordonnance_create' %}" class="btn btn-sm btn-primary">+ Ordonnance</a>
+      </div>
+      {% for p in mes_patients %}
+        <a href="{% url 'patient_detail' p.pk %}" class="d-flex justify-content-between align-items-center py-2 border-bottom text-decoration-none">
+          <span class="small fw-semibold">{{ p.nom_complet }}</span>
+          <i class="bi bi-chevron-right text-secondary small"></i>
+        </a>
+      {% empty %}
+        <p class="text-secondary small mb-0">Aucun patient suivi pour le moment.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}
